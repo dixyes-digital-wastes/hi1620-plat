@@ -1,0 +1,58 @@
+;
+; hisi0173.inf — Hi1620 Synopsys DW APB SSI (SPI) Controller Driver
+; SPDX-License-Identifier: AGPL-3.0-or-later
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = ; filled at build time by StampInf
+PnpLockdown = 1
+CatalogFile = hisi0173.cat
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+hisi0173.sys = 1,,
+
+[Manufacturer]
+%Provider% = dixyes,NT$ARCH$.10.0...22621
+
+[dixyes.NT$ARCH$.10.0...22621]
+%Hisi0173.DeviceDesc% = Hisi0173_Install, ACPI\HISI0173
+
+[Hisi0173_Install.NT]
+CopyFiles = Hisi0173_CopyFiles
+
+[Hisi0173_CopyFiles]
+hisi0173.sys
+
+[Hisi0173_Install.NT.Services]
+AddService = hisi0173,%SPSVCINST_ASSOCSERVICE%,Hisi0173_Service_Inst
+
+[Hisi0173_Service_Inst]
+DisplayName   = %Hisi0173.SvcDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\hisi0173.sys
+Dependencies  = SpbCx
+
+[Hisi0173_Install.NT.Wdf]
+KmdfService = hisi0173, Hisi0173_wdfsect
+
+[Hisi0173_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+Provider               = "dixyes"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+DiskName               = "hisi0173 SPI Controller Installation Disk"
+Hisi0173.DeviceDesc    = "Hi1620 Synopsys DW APB SSI Controller (HISI0173)"
+Hisi0173.SvcDesc       = "Hi1620 Synopsys DW APB SSI Controller Service (hisi0173)"

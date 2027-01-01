@@ -1,0 +1,64 @@
+;
+; hisi0351.inf — Hi1620 IPC / ARM SCMI v2 & Thermal Zone Driver
+; SPDX-License-Identifier: AGPL-3.0-or-later
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = ; filled at build time by StampInf
+PnpLockdown = 1
+CatalogFile = hisi0351.cat
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+hisi0351.sys = 1,,
+
+[Manufacturer]
+%Provider% = dixyes,NT$ARCH$.10.0...22621
+
+[dixyes.NT$ARCH$.10.0...22621]
+%Hisi0351.DeviceDesc% = Hisi0351_Install, ACPI\HISI0351
+
+[Hisi0351_Install.NT]
+CopyFiles = Hisi0351_CopyFiles
+
+[Hisi0351_CopyFiles]
+hisi0351.sys
+
+[Hisi0351_Install.NT.HW]
+AddReg = Hisi0351_HW.AddReg
+
+[Hisi0351_HW.AddReg]
+HKR,,DeviceCharacteristics,0x10001,0x100
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GR;;;AU)"
+
+[Hisi0351_Install.NT.Services]
+AddService = hisi0351,%SPSVCINST_ASSOCSERVICE%,Hisi0351_Service_Inst
+
+[Hisi0351_Service_Inst]
+DisplayName   = %Hisi0351.SvcDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\hisi0351.sys
+
+[Hisi0351_Install.NT.Wdf]
+KmdfService = hisi0351, Hisi0351_wdfsect
+
+[Hisi0351_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+Provider               = "dixyes"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+DiskName               = "hisi0351 Installation Disk"
+Hisi0351.DeviceDesc    = "Hi1620 IPC / ARM SCMI v2 Controller (HISI0351)"
+Hisi0351.SvcDesc       = "Hi1620 IPC / ARM SCMI v2 Service (hisi0351)"

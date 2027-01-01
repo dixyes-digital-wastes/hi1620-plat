@@ -1,0 +1,64 @@
+;
+; hisi0343.inf — HiSilicon SFC v3xx SPI NOR Flash Controller (Phase 1 Read-Only)
+; SPDX-License-Identifier: AGPL-3.0-or-later
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = ; filled at build time by StampInf
+PnpLockdown = 1
+CatalogFile = hisi0343.cat
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+hisi0343.sys = 1,,
+
+[Manufacturer]
+%Provider% = dixyes,NT$ARCH$.10.0...22621
+
+[dixyes.NT$ARCH$.10.0...22621]
+%Hisi0343.DeviceDesc% = Hisi0343_Install, ACPI\HISI0343
+
+[Hisi0343_Install.NT]
+CopyFiles = Hisi0343_CopyFiles
+
+[Hisi0343_CopyFiles]
+hisi0343.sys
+
+[Hisi0343_Install.NT.HW]
+AddReg = Hisi0343_HW.AddReg
+
+[Hisi0343_HW.AddReg]
+HKR,,DeviceCharacteristics,0x10001,0x100
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[Hisi0343_Install.NT.Services]
+AddService = hisi0343,%SPSVCINST_ASSOCSERVICE%,Hisi0343_Service_Inst
+
+[Hisi0343_Service_Inst]
+DisplayName   = %Hisi0343.SvcDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\hisi0343.sys
+
+[Hisi0343_Install.NT.Wdf]
+KmdfService = hisi0343, Hisi0343_wdfsect
+
+[Hisi0343_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+Provider               = "dixyes"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+DiskName               = "hisi0343 Installation Disk"
+Hisi0343.DeviceDesc    = "HiSilicon SFC v3xx SPI NOR Flash Controller (Read-Only)"
+Hisi0343.SvcDesc       = "HiSilicon SFC v3xx SPI NOR Flash Controller Service"

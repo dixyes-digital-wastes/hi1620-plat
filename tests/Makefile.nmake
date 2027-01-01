@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+CC = cl
+BUILD_DIR = build
+HISI0181_BIN = $(BUILD_DIR)\test_hisi0181.exe
+HISI0181_OBJ = $(BUILD_DIR)\test_hisi0181.obj
+HISI02A2_BIN = $(BUILD_DIR)\test_hisi02a2.exe
+HISI02A2_OBJ = $(BUILD_DIR)\test_hisi02a2.obj
+HISI0173_BIN = $(BUILD_DIR)\test_hisi0173.exe
+HISI0173_OBJ = $(BUILD_DIR)\test_hisi0173.obj
+HISI0351_BIN = $(BUILD_DIR)\test_hisi0351.exe
+HISI0351_OBJ = $(BUILD_DIR)\test_hisi0351.obj
+HISI0343_BIN = $(BUILD_DIR)\test_hisi0343.exe
+HISI0343_OBJ = $(BUILD_DIR)\test_hisi0343.obj
+
+CFLAGS = /nologo /std:c11 /W4 /WX /utf-8
+
+all: test
+
+$(HISI0181_BIN): test_hisi0181.c test_framework.h ..\hisi0181\hisi0181_logic.h
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I..\hisi0181 /Fo$(HISI0181_OBJ) /Fe$(HISI0181_BIN) test_hisi0181.c
+
+$(HISI02A2_BIN): test_hisi02a2.c test_framework.h ..\hisi02a2\hisi02a2_logic.h ..\..\platctl\include\plat_i2c_ioctl.h
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I..\hisi02a2 /I..\..\platctl\include /Fo$(HISI02A2_OBJ) /Fe$(HISI02A2_BIN) test_hisi02a2.c
+
+$(HISI0173_BIN): test_hisi0173.c test_framework.h ..\hisi0173\hisi0173_logic.h
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I..\hisi0173 /Fo$(HISI0173_OBJ) /Fe$(HISI0173_BIN) test_hisi0173.c
+
+$(HISI0351_BIN): test_hisi0351.c test_framework.h ..\hisi0351\hisi0351_proto.h ..\..\platctl\include\plat_scmi_ioctl.h
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I..\hisi0351 /I..\..\platctl\include /Fo$(HISI0351_OBJ) /Fe$(HISI0351_BIN) test_hisi0351.c
+
+$(HISI0343_BIN): test_hisi0343.c test_framework.h ..\hisi0343\hisi0343_logic.h ..\..\platctl\include\plat_sfc_ioctl.h
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I..\hisi0343 /I..\..\platctl\include /Fo$(HISI0343_OBJ) /Fe$(HISI0343_BIN) test_hisi0343.c
+
+test: $(HISI0181_BIN) $(HISI02A2_BIN) $(HISI0173_BIN) $(HISI0351_BIN) $(HISI0343_BIN)
+	$(HISI0181_BIN)
+	$(HISI02A2_BIN)
+	$(HISI0173_BIN)
+	$(HISI0351_BIN)
+	$(HISI0343_BIN)
+
+clean:
+	@if exist $(BUILD_DIR) rmdir /s /q $(BUILD_DIR)

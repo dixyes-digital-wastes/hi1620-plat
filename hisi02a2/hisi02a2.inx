@@ -1,0 +1,58 @@
+;
+; hisi02a2.inf — Hi1620 Synopsys DesignWare APB I2C Controller Driver (SpbCx 1.1)
+; SPDX-License-Identifier: AGPL-3.0-or-later
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = ; filled at build time by StampInf
+PnpLockdown = 1
+CatalogFile = hisi02a2.cat
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+hisi02a2.sys = 1,,
+
+[Manufacturer]
+%Provider% = dixyes,NT$ARCH$.10.0...22621
+
+[dixyes.NT$ARCH$.10.0...22621]
+%Hisi02a2.DeviceDesc% = Hisi02a2_Install, ACPI\HISI02A2
+
+[Hisi02a2_Install.NT]
+CopyFiles = Hisi02a2_CopyFiles
+
+[Hisi02a2_CopyFiles]
+hisi02a2.sys
+
+[Hisi02a2_Install.NT.Services]
+AddService = hisi02a2,%SPSVCINST_ASSOCSERVICE%,Hisi02a2_Service_Inst
+
+[Hisi02a2_Service_Inst]
+DisplayName   = %Hisi02a2.SvcDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\hisi02a2.sys
+Dependencies  = SpbCx
+
+[Hisi02a2_Install.NT.Wdf]
+KmdfService = hisi02a2, Hisi02a2_wdfsect
+
+[Hisi02a2_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+Provider               = "dixyes"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+DiskName               = "hisi02a2 I2C Controller Installation Disk"
+Hisi02a2.DeviceDesc    = "Hi1620 DesignWare APB I2C Controller (HISI02A2)"
+Hisi02a2.SvcDesc       = "Hi1620 DesignWare APB I2C Controller Service (hisi02a2)"

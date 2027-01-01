@@ -1,0 +1,64 @@
+;
+; hisi0181.inf — Hi1620 DW APB GPIO V1 Controller Driver (GpioClx)
+; SPDX-License-Identifier: AGPL-3.0-or-later
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %Provider%
+DriverVer   = ; filled at build time by StampInf
+PnpLockdown = 1
+CatalogFile = hisi0181.cat
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+hisi0181.sys = 1,,
+
+[Manufacturer]
+%Provider% = dixyes,NT$ARCH$.10.0...22621
+
+[dixyes.NT$ARCH$.10.0...22621]
+%Hisi0181.DeviceDesc% = Hisi0181_Install, ACPI\HISI0181
+
+[Hisi0181_Install.NT]
+CopyFiles = Hisi0181_CopyFiles
+
+[Hisi0181_CopyFiles]
+hisi0181.sys
+
+[Hisi0181_Install.NT.HW]
+AddReg = Hisi0181_HW.AddReg
+
+[Hisi0181_HW.AddReg]
+HKR,,DeviceCharacteristics,0x10001,0x100
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[Hisi0181_Install.NT.Services]
+AddService = hisi0181,%SPSVCINST_ASSOCSERVICE%,Hisi0181_Service_Inst
+
+[Hisi0181_Service_Inst]
+DisplayName   = %Hisi0181.SvcDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\hisi0181.sys
+
+[Hisi0181_Install.NT.Wdf]
+KmdfService = hisi0181, Hisi0181_wdfsect
+
+[Hisi0181_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+Provider               = "dixyes"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+DiskName               = "hisi0181 GPIO Controller Driver Installation Disk"
+Hisi0181.DeviceDesc    = "Hi1620 DW APB GPIO Controller (HISI0181)"
+Hisi0181.SvcDesc       = "Hi1620 DW APB GPIO Controller Service (hisi0181)"
